@@ -9,7 +9,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@ACJ">
     <meta name="twitter:creator" content="@ACJ">
-    <meta name="viewport" content="initial-scale=1.0,maximum-scale=1.0,shrink-to-fit=no,user-scalable=no,width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta property="fb:admins" content="509248955">
     <meta property="og:description" content="Colors, colors, colors. Click or tap for more. Colors. Website + domain name, 2015.">
     <meta property="og:image" content="https://noisegradients.com/apple-touch-icon-precomposed.png">
@@ -25,109 +25,86 @@
     <link rel="help" href="https://github.com/acjbizar/noisegradients.com">
     <link rel="manifest" href="https://noisegradients.com/manifest.webmanifest">
     <style>
-        *{border:0;cursor:pointer;margin:0;overflow:hidden;outline:0;padding:0;text-decoration:none}
-        canvas{display:block;height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
-        html{font:normal 100%/1.5 sans-serif,serif}
-        span{color:#fff;left:1.5em;line-height:1.5;position:absolute;text-decoration:none;text-shadow:0 1px 1px rgba(0,0,0,.75);top:1.5em}
+        html {
+            height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100%;
+        }
+
+        #artwork {
+            appearance: none;
+            -webkit-appearance: none;
+            background: #fff;
+            border: 0;
+            bottom: 0;
+            cursor: pointer;
+            display: block;
+            height: 100%;
+            left: 0;
+            margin: 0;
+            padding: 0;
+            position: fixed;
+            right: 0;
+            top: 0;
+            touch-action: manipulation;
+            width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #content {
+            display: block;
+            height: 100%;
+            width: 100%;
+        }
+
+        #artwork::-moz-focus-inner {
+            border: 0;
+            padding: 0;
+        }
+
+        #artwork:focus {
+            outline: 2px solid white;
+            outline-offset: -4px;
+        }
+
+        #artwork:focus::after {
+            border: 2px solid black;
+            bottom: 2px;
+            content: "";
+            left: 2px;
+            pointer-events: none;
+            position: absolute;
+            right: 2px;
+            top: 2px;
+        }
+
+        #artwork:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        #artwork:focus:not(:focus-visible)::after {
+            display: none;
+        }
+
+        #message, #artwork noscript {
+            color: #000;
+            font: 1rem sans-serif;
+            left: 0;
+            position: absolute;
+            right: 0;
+            text-align: center;
+            top: 1.5em;
+        }
+
+        #message {
+            display: none;
+        }
     </style>
-    <script>
-
-        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-            (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-        })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-        ga('create', 'UA-6227584-61', 'auto');
-
-        window.onclick = window.onload = window.onresize = init;
-
-        function init()
-        {
-            canvas = document.getElementById('content');
-            context = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            context.restore();
-
-            draw();
-
-            ga('send', 'pageview');
-
-            canvas.ontouchstart = init;
-        }
-
-        function draw()
-        {
-            var r = Math.round(Math.random() * 255);
-            var g = Math.round(Math.random() * 255);
-            var b = Math.round(Math.random() * 255);
-            const s = 2;
-
-            for(var x = 0; x < canvas.width; ++x)
-            {
-                if(r + s > 255)
-                {
-                    r -= s;
-                }
-                else if(r - s < 0)
-                {
-                    r += s;
-                }
-                else if(Math.round(Math.random()) === 1)
-                {
-                    r -= s;
-                }
-                else
-                {
-                    r += s;
-                }
-
-                if(g + s > 255)
-                {
-                    g -= s;
-                }
-                else if(g - s < 0)
-                {
-                    g += s;
-                }
-                else if(Math.round(Math.random()) === 1)
-                {
-                    g -= s;
-                }
-                else
-                {
-                    g += s;
-                }
-
-                if(b + s > 255)
-                {
-                    b -= s;
-                }
-                else if(b - s < 0)
-                {
-                    b += s;
-                }
-                else if(Math.round(Math.random()) === 1)
-                {
-                    b -= s;
-                }
-                else
-                {
-                    b += s;
-                }
-
-                context.fillStyle = 'rgb(' + r + ', ' + g + ', ' + b + ')';
-
-                context.beginPath();
-                context.fillRect(x, 0, 1, canvas.height);
-                context.closePath();
-                context.fill();
-            }
-        }
-
-        (function(global){var startY=0;var enabled=false;var handleTouchmove=function(evt){var el=evt.target;while(el!==document.body){var style=window.getComputedStyle(el);if(!style){break}var scrolling=style.getPropertyValue("-webkit-overflow-scrolling");var overflowY=style.getPropertyValue("overflow-y");var height=parseInt(style.getPropertyValue("height"),10);var isScrollable=scrolling==="touch"&&(overflowY==="auto"||overflowY==="scroll");var canScroll=el.scrollHeight>el.offsetHeight;if(isScrollable&&canScroll){var curY=evt.touches?evt.touches[0].screenY:evt.screenY;var isAtTop=startY<=curY&&el.scrollTop===0;var isAtBottom=startY>=curY&&el.scrollHeight-el.scrollTop===height;if(isAtTop||isAtBottom){evt.preventDefault()}return}el=el.parentNode}evt.preventDefault()};var handleTouchstart=function(evt){startY=evt.touches?evt.touches[0].screenY:evt.screenY};var enable=function(){window.addEventListener("touchstart",handleTouchstart,false);window.addEventListener("touchmove",handleTouchmove,false);enabled=true};var disable=function(){window.removeEventListener("touchstart",handleTouchstart,false);window.removeEventListener("touchmove",handleTouchmove,false);enabled=false};var isEnabled=function(){return enabled};var testDiv=document.createElement("div");document.documentElement.appendChild(testDiv);testDiv.style.WebkitOverflowScrolling="touch";var scrollSupport="getComputedStyle"in window&&window.getComputedStyle(testDiv)["-webkit-overflow-scrolling"]==="touch";document.documentElement.removeChild(testDiv);if(scrollSupport){enable()}var iNoBounce={enable:enable,disable:disable,isEnabled:isEnabled};if(typeof module!=="undefined"&&module.exports){module.exports=iNoBounce}if(typeof global.define==="function"){(function(define){define(function(){return iNoBounce})})(global.define)}else{global.iNoBounce=iNoBounce}})(this);
-
-    </script>
     <script type="application/ld+json">
         {
             "@context": "http://schema.org",
@@ -145,12 +122,106 @@
             ],
             "artform": "website",
             "accessModeSufficient": "visual",
-            "interactivityType": "expositive"
+            "interactivityType": "mixed"
         }
     </script>
 </head>
-<body id="top">
-<noscript>Requires <i>JavaScript</i> support.</noscript>
-<canvas id="content" role="main">Requires <code>canvas</code> support.</canvas>
+<body>
+<button id="artwork" type="button" aria-label="Show another noise gradient">
+    <canvas id="content" height="1" aria-hidden="true"></canvas>
+    <span id="message">Requires Canvas 2D support.</span>
+    <noscript>Requires JavaScript support.</noscript>
+</button>
+<script>
+    (function () {
+        "use strict";
+
+        var artwork = document.getElementById("artwork");
+        var canvas = document.getElementById("content");
+        var message = document.getElementById("message");
+        var context;
+        var lastWidth = 0;
+        var lastHeight = 0;
+
+        try {
+            context = canvas.getContext && canvas.getContext("2d");
+        } catch (error) {
+            // Some browsers expose Canvas but cannot allocate a context.
+        }
+
+        if (!context) {
+            canvas.style.display = "none";
+            message.style.display = "block";
+            artwork.disabled = true;
+            return;
+        }
+
+        // Preserve the original two-unit RGB random walk, including its
+        // rounded starting values and reflected steps at the boundaries.
+        function step(value) {
+            if (value + 2 > 255) {
+                return value - 2;
+            }
+            if (value - 2 < 0) {
+                return value + 2;
+            }
+            return value + (Math.round(Math.random()) === 1 ? -2 : 2);
+        }
+
+        function render() {
+            var width = artwork.clientWidth || window.innerWidth || document.documentElement.clientWidth;
+            var height = artwork.clientHeight || window.innerHeight || document.documentElement.clientHeight;
+
+            if (!width || !height) {
+                return;
+            }
+
+            // Each column has a single color. One CSS-pixel-wide sample per
+            // column and a one-row bitmap reproduce the full-height stripes.
+            if (canvas.width !== width) {
+                canvas.width = width;
+            }
+            if (canvas.height !== 1) {
+                canvas.height = 1;
+            }
+
+            var r = Math.round(Math.random() * 255);
+            var g = Math.round(Math.random() * 255);
+            var b = Math.round(Math.random() * 255);
+
+            for (var x = 0; x < width; x++) {
+                r = step(r);
+                g = step(g);
+                b = step(b);
+                context.fillStyle = "rgb(" + r + ", " + g + ", " + b + ")";
+                context.fillRect(x, 0, 1, 1);
+            }
+
+            lastWidth = width;
+            lastHeight = height;
+        }
+
+        function resize() {
+            var width = artwork.clientWidth || window.innerWidth || document.documentElement.clientWidth;
+            var height = artwork.clientHeight || window.innerHeight || document.documentElement.clientHeight;
+
+            // Keep the original regeneration on actual viewport changes,
+            // but ignore duplicate resize notifications.
+            if (width !== lastWidth || height !== lastHeight) {
+                render();
+            }
+        }
+
+        artwork.onclick = render;
+        if (window.addEventListener) {
+            window.addEventListener("resize", resize, false);
+        } else if (window.attachEvent) {
+            window.attachEvent("onresize", resize);
+        } else {
+            window.onresize = resize;
+        }
+        render();
+    }());
+</script>
 </body>
 </html>
